@@ -8,10 +8,17 @@ let midnightStarted = false;
 
 // MIDNIGHT TRANSITION
 function activateMidnight() {
-  if (midnightStarted) return;
-
   midnightStarted = true;
   document.body.classList.add("midnight");
+
+  console.log("MIDNIGHT ACTIVATED!");
+
+  for (let i = 0; i < 12; i++) {
+    setTimeout(() => {
+      launchFirework();
+    }, i * 250);
+  }
+}
 
   // Grand opening fireworks
   for (let i = 0; i < 12; i++) {
